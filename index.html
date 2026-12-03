@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Pianopret</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pianopret">
+  <meta name="theme-color" content="#0f0f10">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+
+  <!-- Startscherm: liedjes kiezen -->
+  <section id="home" class="screen">
+    <header class="hero">
+      <h1>🎹 Pianopret</h1>
+      <button id="btnFree" class="btn">🎤 Vrij spelen &amp; microfoon testen</button>
+    </header>
+    <div class="picker">
+      <nav class="tabs" id="tabs"></nav>
+      <input id="search" class="search" type="search" placeholder="🔍 Zoek een liedje" autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="levels" id="levelFilter" aria-label="Niveau">
+        <button data-l="0">Alles</button>
+        <button data-l="1">●</button>
+        <button data-l="2">●●</button>
+        <button data-l="3">●●●</button>
+      </div>
+    </div>
+    <main id="songList"></main>
+    <footer class="foot">Speel één toets tegelijk. De app luistert mee via de microfoon.</footer>
+  </section>
+
+  <!-- Speelscherm -->
+  <section id="player" class="screen hidden">
+    <div class="topbar">
+      <button class="btn back" data-back>←</button>
+      <div class="title">
+        <strong id="songTitle"></strong>
+        <small id="songSub"></small>
+      </div>
+      <div class="controls">
+        <div class="seg" id="tempoSeg" aria-label="Tempo">
+          <button data-t="0.5" title="50%">🐢 Langzaam</button>
+          <button data-t="0.75" title="75%">🐇 Rustig</button>
+          <button data-t="1" title="100%">🚶 Normaal</button>
+          <button data-t="1.25" title="125%">🚀 Snel</button>
+          <button data-t="1.5" title="150%">⚡ Supersnel</button>
+        </div>
+        <button id="btnWait" class="btn toggle"></button>
+        <select id="partSel" class="btn"></select>
+        <button id="btnDemo" class="btn"></button>
+        <button id="btnPlay" class="btn primary"></button>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="cvPlayer"></canvas>
+      <div class="micmsg hidden"></div>
+      <div id="overlay" class="overlay hidden">
+        <div class="card">
+          <div class="big" id="ovEmoji"></div>
+          <h2 id="ovTitle"></h2>
+          <p id="ovText"></p>
+          <p id="ovTip" class="tip"></p>
+          <div class="row">
+            <button id="ovAgain" class="btn primary">🔁 Nog een keer</button>
+            <button class="btn" data-back>🎵 Ander liedje</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vrij spelen / microfoon testen -->
+  <section id="free" class="screen hidden">
+    <div class="topbar">
+      <button class="btn back" data-back>←</button>
+      <div class="title"><strong>Vrij spelen &amp; microfoon testen</strong></div>
+    </div>
+    <div class="freepanel">
+      <div id="bigNote" class="bignote">?</div>
+      <div class="micbox">
+        <div class="meter"><div id="meterFill"></div><div id="meterThr"></div></div>
+        <div class="hz" id="hz">Speel een toets…</div>
+        <label class="sens">Gevoeligheid
+          <input type="range" id="sens" min="1" max="10" step="1">
+          <span id="sensVal"></span>
+        </label>
+        <p class="tip">Speel één toets. Licht de goede letter op? Dan werkt het!<br>
+          Komt het balkje niet over het streepje? Zet de gevoeligheid hoger.<br>
+          Reageert hij op praten of andere geluiden? Zet hem lager.</p>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="cvFree"></canvas>
+      <div class="micmsg hidden"></div>
+    </div>
+  </section>
+
+  <script src="js/songs.js?v=9"></script>
+  <script src="js/pitch.js?v=9"></script>
+  <script src="js/app.js?v=9"></script>
+</body>
+</html>
